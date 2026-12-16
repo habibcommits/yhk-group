@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --yhk-slate: #0f172a;
+  --yhk-slate-deep: #0b1120;
+  --yhk-white: #ffffff;
+  --yhk-surface-muted: #f8fafc;
+  --yhk-indigo: #6366f1;
+  --yhk-indigo-deep: #4f46e5;
+  --yhk-border: #e2e8f0;
+  --yhk-text-secondary: #475569;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--yhk-white);
+  color: var(--yhk-slate);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-sora), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: #6366f1;
+  color: #ffffff;
+}
+
+/* Restrained editorial transitions */
+@keyframes editorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes editorialDropdown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes editorialPanel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: editorialFadeUp 580ms var(--ease-editorial) forwards;
+}
+
+.animate-dropdown {
+  animation: editorialDropdown 220ms var(--ease-editorial) forwards;
+}
+
+.animate-panel-switch {
+  animation: editorialPanel 280ms var(--ease-editorial) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-dropdown,
+  .animate-panel-switch {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
