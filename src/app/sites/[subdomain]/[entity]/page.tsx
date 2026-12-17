@@ -33,6 +33,20 @@ export async function generateMetadata({
   return {
     title: `${entity.name} · ${division.name}`,
     description: entity.summary,
+    alternates: {
+      canonical: `https://${division.fqdn}${entity.path}`,
+    },
+    openGraph: {
+      url: `https://${division.fqdn}${entity.path}`,
+      title: `${entity.name} · ${division.name}`,
+      description: entity.summary,
+      images: [
+        {
+          url: entity.coverImage,
+          alt: entity.imageAlt,
+        },
+      ],
+    },
   };
 }
 

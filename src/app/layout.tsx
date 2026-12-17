@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
+import { ROOT_DOMAIN } from "@/config/domains";
 import "./globals.css";
 
 const sora = Sora({
@@ -15,12 +16,20 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${ROOT_DOMAIN}`),
   title: {
     default: "YHK Group · Building Brands. Creating Opportunities.",
     template: "%s · YHK Group",
   },
   description:
     "Parent company uniting creative services, digital products, e-commerce retail, and future ventures under one cohesive multi-subdomain brand architecture.",
+  openGraph: {
+    type: "website",
+    siteName: "YHK Group",
+    title: "YHK Group · Building Brands. Creating Opportunities.",
+    description:
+      "Parent company uniting creative services, digital products, e-commerce retail, and future ventures under one cohesive multi-subdomain brand architecture.",
+  },
 };
 
 const THEME_INIT_SCRIPT = `

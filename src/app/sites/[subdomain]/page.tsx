@@ -22,6 +22,20 @@ export async function generateMetadata({
   return {
     title: `${division.name} (${division.fqdn})`,
     description: `${division.tagline} ${division.description}`,
+    alternates: {
+      canonical: `https://${division.fqdn}/`,
+    },
+    openGraph: {
+      url: `https://${division.fqdn}/`,
+      title: `${division.name} · ${division.tagline}`,
+      description: division.description,
+      images: [
+        {
+          url: division.coverImage,
+          alt: division.imageAlt,
+        },
+      ],
+    },
   };
 }
 
