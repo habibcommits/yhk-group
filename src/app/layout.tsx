@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import { ROOT_DOMAIN } from "@/config/domains";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const sora = Sora({
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-white text-[#0F172A] antialiased transition-colors duration-300 dark:bg-[#0B1120] dark:text-white">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
