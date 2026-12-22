@@ -4,10 +4,11 @@ import { resolveHostTarget } from "@/lib/domain-routing";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // Never rewrite Next.js internals, API routes, or direct /sites/* preview paths
+  // Never rewrite Next.js internals, API routes, admin console, or direct /sites/* preview paths
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/sites") ||
     pathname === "/favicon.ico"
   ) {

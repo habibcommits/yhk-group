@@ -15,6 +15,7 @@ export function GET(request: NextRequest) {
     "User-agent: *",
     "Allow: /",
     "Disallow: /api/",
+    "Disallow: /admin/",
   ];
 
   // Prevent indexing internal /sites/* rewrite routes on custom domains;
