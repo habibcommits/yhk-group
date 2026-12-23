@@ -53,6 +53,23 @@ export function buildSitemapEntries(
   const target = resolveHostTarget(ctx.host);
 
   if (target.type === "subdomain") {
+    if (target.subdomain === "ecommerce") {
+      return [
+        {
+          loc: `${ctx.origin}/`,
+          lastmod: BUILD_LASTMOD,
+          changefreq: "daily",
+          priority: "1.0",
+        },
+        {
+          loc: `${ctx.origin}/checkout`,
+          lastmod: BUILD_LASTMOD,
+          changefreq: "weekly",
+          priority: "0.6",
+        },
+      ];
+    }
+
     const division = DIVISIONS.find((d) => d.key === target.subdomain);
     if (!division) return [];
 

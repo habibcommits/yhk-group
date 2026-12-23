@@ -4,11 +4,11 @@ import { resolveHostTarget } from "@/lib/domain-routing";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // Never rewrite Next.js internals, API routes, admin console, or direct /sites/* preview paths
+  // Never rewrite Next.js internals, API routes, global DNS admin console, or direct /sites/* paths
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
-    pathname.startsWith("/admin") ||
+    pathname.startsWith("/admin/dns") ||
     pathname.startsWith("/sites") ||
     pathname === "/favicon.ico"
   ) {
@@ -36,10 +36,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except static files with extensions
-     * (e.g. .svg, .png, .jpg, .css, .js, .ico, .txt, .xml)
-     */
     "/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)",
   ],
 };
